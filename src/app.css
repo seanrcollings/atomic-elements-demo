@@ -1,0 +1,30 @@
+/* Our rules win over the library's without extra specificity: its styles sit in a CSS layer. */
+body {
+  margin: 0;
+  background-color: var(--background-clr);
+  color: var(--text-clr);
+}
+
+.stat-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1024px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Navbar takes layout style props but not $bg, so give it a surface here. */
+.app-navbar {
+  background-color: var(--background-clr-raised);
+  border-bottom: var(--border);
+}
